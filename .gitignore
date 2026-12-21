@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+.ledger/
+.env
+.env.local
+*.log
+playwright-report/
+test-results/
+.local/
+.DS_Store
