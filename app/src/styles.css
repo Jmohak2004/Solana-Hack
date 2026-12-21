@@ -2161,3 +2161,13 @@ tbody tr:hover {
     transition: none !important;
   }
 }
+
+/* Keep the wide payment ledger inside its own scrolling context on mobile. */
+.table-scroll {
+  position: relative;
+  max-width: 100%;
+}
+.panel,
+.page {
+  min-width: 0;
+}

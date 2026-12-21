@@ -14,7 +14,8 @@
     "test:chain": "node scripts/chain-test.js",
     "demo:chain": "node scripts/chain-demo.js",
     "program:build": "cargo build-sbf --manifest-path protocol/Cargo.toml --sbf-out-dir protocol/target/deploy",
-    "setup:local": "node scripts/setup-local.js"
+    "setup:local": "node scripts/setup-local.js",
+    "test:e2e": "playwright test"
   },
   "engines": {
     "node": ">=20"
