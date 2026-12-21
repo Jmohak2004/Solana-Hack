@@ -33,3 +33,15 @@ export function validateNetwork(config) {
   if (!["localnet", "devnet"].includes(config.network))
     throw new Error("Select a test network");
 }
+
+// Cluster identities are published in Solana's cluster documentation.
+export async function verifyNetwork(connection, network) {
+  const genesis = await connection.getGenesisHash();
+  const devnet = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG";
+  const mainnet = "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d";
+  const testnet = "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY";
+  if (network === "devnet" && genesis !== devnet)
+    throw new Error("RPC genesis does not match Solana devnet");
+  if (network === "localnet" && [devnet, mainnet, testnet].includes(genesis))
+    throw new Error("Localnet RPC points to a public Solana cluster");
+}

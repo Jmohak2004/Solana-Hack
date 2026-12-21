@@ -111,3 +111,40 @@ test("mobile navigation and overview remain usable without page-width overflow",
   await page.getByRole("button", { name: "Demo lab", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Demo lab." })).toBeVisible();
 });
+
+test("browser verifies a real signed incoming invoice request", async ({
+  page,
+}) => {
+  const { Keypair } = await import("@solana/web3.js");
+  const { ed25519 } = await import("@noble/curves/ed25519");
+  const { signRequest, encodeRequest, DEFAULT_PROGRAM_ID } =
+    await import("@tandem/sdk");
+  const recipient = Keypair.generate(),
+    mint = Keypair.generate();
+  const signed = await signRequest(
+    {
+      network: "localnet",
+      program: DEFAULT_PROGRAM_ID.toBase58(),
+      expiresAt: Math.floor(Date.now() / 1000) + 3600,
+      reviewSeconds: 60,
+      invoice: {
+        title: "Signed browser invoice",
+        reference: "REQ-1",
+        receiver: recipient.publicKey.toBase58(),
+        mint: mint.publicKey.toBase58(),
+        decimals: 6,
+        amount: "100",
+      },
+    },
+    {
+      publicKey: recipient.publicKey,
+      signMessage: async (bytes) =>
+        ed25519.sign(bytes, recipient.secretKey.slice(0, 32)),
+    },
+  );
+  await page.goto("/#request=" + encodeRequest(signed));
+  await expect(
+    page.getByRole("heading", { name: "Signature valid" }),
+  ).toBeVisible();
+  await expect(page.getByText("Signed browser invoice · 100")).toBeVisible();
+});

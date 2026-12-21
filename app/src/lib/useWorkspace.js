@@ -10,7 +10,7 @@ import {
   verifyInvoice,
 } from "@tandem/sdk";
 import { Buffer } from "buffer";
-import { DEFAULT_CONFIG, validateNetwork } from "./config.js";
+import { DEFAULT_CONFIG, validateNetwork, verifyNetwork } from "./config.js";
 import {
   createDemoPayment,
   demoBalance,
@@ -85,6 +85,7 @@ export function useWorkspace() {
     const current = () => version === refreshVersion.current;
     setError("");
     try {
+      await verifyNetwork(client.connection, config.network);
       const program = await client.connection.getAccountInfo(
         client.programId,
         "confirmed",
@@ -195,6 +196,7 @@ export function useWorkspace() {
       }
       if (!client || !wallet)
         throw new Error("Configure a valid network and connect your wallet");
+      await verifyNetwork(client.connection, config.network);
       const receiver = new PublicKey(form.receiver).toBase58();
       if (receiver === actor) throw new Error("Choose a different recipient");
       const decimals = await client.tokenDecimals(form.mint);
@@ -237,6 +239,7 @@ export function useWorkspace() {
         return null;
       }
       if (!client || !wallet) throw new Error("Connect your wallet first");
+      await verifyNetwork(client.connection, config.network);
       const fresh = await client.payment(payment.address);
       const signature = await client.send(
         client.action(name, actor, fresh),

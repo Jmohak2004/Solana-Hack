@@ -53,7 +53,9 @@ The local test validator stores temporary test data in `.ledger/`. To launch a f
 | `cargo test --locked --manifest-path protocol/Cargo.toml` | 6 Rust tests for receipt layout, instruction validation, deadlines, roles and terminal receipts |
 | `npm run program:build` | Native SBF program binary |
 | `npm run test:chain` | Real local validator transfers and adversarial instruction tests |
-| `npm run test:e2e` | Desktop payment creation, acceptance, cancellation, expiry refund, evidence tampering and mobile navigation |
+| `npm run test:e2e` | Five Chromium scenarios: payment creation, acceptance, cancellation, expiry refund, evidence tampering, signed request verification and mobile navigation |
+| `npm run test:browser-chain` | Real browser wallet flow through a test-only signer and a local validator |
+| `npm run capture` | Regenerate product screenshots |
 | `npm run build` | Production frontend bundle |
 
 ## Judge Q&A

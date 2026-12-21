@@ -67,6 +67,7 @@ In terminal 2:
 
 ```bash
 npm run test:chain     # actual SPL balance changes and adversarial instructions
+npm run test:browser-chain # optional real browser wallet flow using a test-only signer
 npm run demo:chain     # actual funding, settlement and refund transaction signatures
 cargo test --locked --manifest-path protocol/Cargo.toml
 ```
@@ -80,6 +81,7 @@ For front-end wallet interaction, run `npm run setup:local` once to provision lo
 Generate your own program keypair, fund the devnet deployer with devnet SOL, and deploy the built binary. Supply an existing classic SPL test mint or create one on devnet. The default address is for the genesis-loaded local demonstration; the generated deployment address will differ.
 
 ```bash
+mkdir -p .local
 solana-keygen new --outfile .local/devnet-program.json
 solana program deploy --url devnet --program-id .local/devnet-program.json protocol/target/deploy/tandem_protocol.so
 solana-keygen pubkey .local/devnet-program.json

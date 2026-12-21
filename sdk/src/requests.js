@@ -61,6 +61,8 @@ export async function signRequest(request, wallet) {
 
 export function verifyRequest(request, now = Math.floor(Date.now() / 1000)) {
   try {
+    if (request.version !== 1)
+      return { valid: false, reason: "Unsupported request version" };
     const normalized = normalRequest(request);
     if (normalized.expiresAt <= now)
       return { valid: false, reason: "Request expired" };

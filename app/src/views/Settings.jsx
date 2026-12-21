@@ -8,7 +8,12 @@ import {
   CheckCircle2,
   Globe2,
 } from "lucide-react";
-import { DEFAULT_CONFIG, RPC_URLS, validateNetwork } from "../lib/config.js";
+import {
+  DEFAULT_CONFIG,
+  RPC_URLS,
+  validateNetwork,
+  verifyNetwork,
+} from "../lib/config.js";
 export default function Settings({ ws, notify, onConnect }) {
   const [draft, setDraft] = useState(ws.config),
     [test, setTest] = useState(""),
@@ -22,6 +27,7 @@ export default function Settings({ ws, notify, onConnect }) {
       validateNetwork(draft);
       const program = new PublicKey(draft.program);
       const connection = new Connection(draft.rpc, "confirmed");
+      await verifyNetwork(connection, draft.network);
       const version = await connection.getVersion();
       const info = await connection.getAccountInfo(program);
       if (!info?.executable)

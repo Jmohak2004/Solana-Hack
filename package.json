@@ -15,7 +15,9 @@
     "demo:chain": "node scripts/chain-demo.js",
     "program:build": "cargo build-sbf --manifest-path protocol/Cargo.toml --sbf-out-dir protocol/target/deploy",
     "setup:local": "node scripts/setup-local.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "capture": "node scripts/capture.js",
+    "test:browser-chain": "TANDEM_LIVE_BROWSER=1 playwright test e2e/live.spec.js"
   },
   "engines": {
     "node": ">=20"

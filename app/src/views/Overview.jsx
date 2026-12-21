@@ -146,7 +146,7 @@ export default function Overview({
             </span>
             <div>
               <small>Settlement</small>
-              <strong>Recipient verified</strong>
+              <strong>Recipient accepted</strong>
             </div>
           </div>
         </div>
