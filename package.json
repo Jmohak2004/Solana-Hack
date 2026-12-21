@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "workspaces": ["app", "sdk"],
+  "workspaces": [
+    "app",
+    "sdk"
+  ],
   "scripts": {
     "dev": "npm run dev -w @tandem/app",
     "build": "npm run build -w @tandem/app",
@@ -12,5 +15,7 @@
     "demo:chain": "node scripts/chain-demo.js",
     "program:build": "cargo build-sbf --manifest-path protocol/Cargo.toml --sbf-out-dir protocol/target/deploy"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

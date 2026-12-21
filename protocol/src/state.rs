@@ -52,18 +52,27 @@ impl Payment {
         if data.len() != PAYMENT_SIZE || &data[..8] != MAGIC || data[11] != 0 {
             return Err(TandemError::InvalidAccount.into());
         }
-        let key = |offset: usize| Pubkey::new_from_array(data[offset..offset + 32].try_into().unwrap());
+        let key =
+            |offset: usize| Pubkey::new_from_array(data[offset..offset + 32].try_into().unwrap());
         let int = |offset: usize| i64::from_le_bytes(data[offset..offset + 8].try_into().unwrap());
         Ok(Self {
-            bump: data[8], vault_bump: data[9], status: data[10].try_into()?,
-            sender: key(12), receiver: key(44), mint: key(76),
+            bump: data[8],
+            vault_bump: data[9],
+            status: data[10].try_into()?,
+            sender: key(12),
+            receiver: key(44),
+            mint: key(76),
             terms: Terms {
                 nonce: data[108..124].try_into().unwrap(),
                 evidence: data[124..156].try_into().unwrap(),
                 amount: u64::from_le_bytes(data[156..164].try_into().unwrap()),
-                accept_deadline: int(172), review_seconds: int(180),
+                accept_deadline: int(172),
+                review_seconds: int(180),
             },
-            created_at: int(164), accepted_at: int(188), unlock_at: int(196), finalized_at: int(204),
+            created_at: int(164),
+            accepted_at: int(188),
+            unlock_at: int(196),
+            finalized_at: int(204),
         })
     }
 

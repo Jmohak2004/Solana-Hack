@@ -15,8 +15,15 @@ pub struct Terms {
 }
 
 impl Terms {
-    pub fn validate(&self, now: i64, sender: &Pubkey, receiver: &Pubkey) -> Result<(), ProgramError> {
-        let max_deadline = now.checked_add(MAX_ACCEPT_SECONDS).ok_or(TandemError::ArithmeticOverflow)?;
+    pub fn validate(
+        &self,
+        now: i64,
+        sender: &Pubkey,
+        receiver: &Pubkey,
+    ) -> Result<(), ProgramError> {
+        let max_deadline = now
+            .checked_add(MAX_ACCEPT_SECONDS)
+            .ok_or(TandemError::ArithmeticOverflow)?;
         if self.amount == 0
             || self.nonce == [0; 16]
             || self.evidence == [0; 32]
